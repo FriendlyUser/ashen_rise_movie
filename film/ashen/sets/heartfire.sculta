@@ -1,0 +1,17 @@
+# The Sky Gate furnace room (S07): round room, furnace with arched mouth, chimney and
+# flue, the pilot lamp on its stand with its cyan ring, wood pile, shelf with the cold
+# kettle, and the stair-shaft glow overhead. Centred parts placed by sets/heartfire.py:
+# flue_crank (turns), pilot_lamp glass (material swapped in tick), lamp_ring (glows).
+floor = cyl(4.6, 0.25, segs=48, z0=-0.25) | mat("hf_floor", color=(0.42, 0.40, 0.38), roughness=1.0)
+wall = pipe(4.6, 4.3, 4.2, segs=48, z0=0) | cut(box(10, 5, 5, at=(0, -3.0, 2.0))) | mat("hf_wall", color=(0.50, 0.46, 0.42), roughness=0.95)
+furnace = box(2.3, 1.7, 2.4, at=(-1.4, 2.6, 1.2)) | cut(box(1.1, 1.2, 1.2, at=(-1.4, 1.85, 0.75))) | add(cyl(0.42, 2.2, at=(-1.4, 3.3, 3.4))) | mat("furnace", color=(0.38, 0.33, 0.30), roughness=0.95)
+flue = cyl(0.16, 3.2, segs=14, rot=(38, 0, 0), at=(-0.5, 1.9, 2.6)) | mat("flue", color=(0.40, 0.36, 0.33), metallic=0.5, roughness=0.6)
+flue_crank = torus(0.26, 0.04, segs=18) | add(box(0.48, 0.06, 0.06)) | add(box(0.06, 0.06, 0.48)) | mat("flue_crank", color=(0.55, 0.36, 0.20), metallic=0.6, roughness=0.5)
+lamp_stand = cyl(0.05, 1.05, at=(0.9, 0.9, 0.53)) | add(cyl(0.30, 0.07, at=(0.9, 0.9, 0.04))) | add(torus(0.20, 0.035, at=(0.9, 0.9, 1.08))) | mat("lamp_stand", color=(0.32, 0.33, 0.36), metallic=0.7, roughness=0.45)
+pilot_lamp = sphere(0.19, at=(0, 0, 0)) | mat("pilot_lamp", color=(0.75, 0.78, 0.80), roughness=0.25)
+lamp_ring = torus(0.30, 0.045, segs=24) | mat("lamp_ring", color=(0.22, 0.85, 1.0), emissive=(0.10, 0.45, 0.55))
+woodpile = cyl(0.09, 1.3, rot=(0, 90, 0), at=(2.4, 2.6, 0.12)) | add(cyl(0.09, 1.3, rot=(0, 90, 0), at=(2.4, 2.6, 0.30))) | add(cyl(0.09, 1.3, rot=(0, 90, 0), at=(2.4, 2.6, 0.48))) | add(cyl(0.09, 1.3, rot=(0, 90, 0), at=(2.4, 2.45, 0.21))) | mat("woodpile", color=(0.45, 0.33, 0.21), roughness=0.95)
+shelf = box(1.6, 0.4, 0.08, at=(2.6, 0.7, 1.5)) | mat("hf_shelf", color=(0.40, 0.30, 0.19), roughness=0.9)
+kettle2 = sphere(0.15) | scale(1, 1, 0.8) | add(cone(0.045, 0.02, 0.16, rot=(0, 55, 0), at=(0.13, 0, 0.05))) | add(torus(0.08, 0.016, at=(0, 0, 0.13))) | mat("kettle2", color=(0.32, 0.31, 0.34), metallic=0.8, roughness=0.45)
+shaft_glow = box(1.7, 1.7, 0.08, at=(1.8, 1.8, 4.05)) | mat("shaft_glow", color=(0.75, 0.80, 0.85), emissive=(0.35, 0.42, 0.50))
+bench = box(2.0, 0.6, 0.5, at=(-2.8, -0.6, 0.25)) | mat("hf_bench", color=(0.44, 0.33, 0.21), roughness=0.95)

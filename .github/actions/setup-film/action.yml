@@ -1,0 +1,73 @@
+name: Set up the film kit
+description: >-
+  What film/make.py needs, on an Ubuntu 24.04 runner: ffmpeg, the Inter typeface, the system
+  libraries Blender needs, Python 3.13 with film/requirements.txt (Blender as the bpy module
+  among them), and Sculta 0.4.6 from npm. The system's packages are fetched once, then taken
+  from the cache.
+
+runs:
+  using: composite
+  steps:
+    - name: The system's packages to install
+      id: apt
+      shell: bash
+      run: |
+        # ffmpeg joins the film, and fonts-inter has the titles' typeface. Then what Blender's
+        # module needs: the libraries it links against (ldd on bpy/__init__.so), and something to
+        # start its graphics on, though Cycles renders on the processor. Mesa's Vulkan driver
+        # draws on the processor too, as on the computer the film was made on; without it
+        # Blender falls back to EGL, and without that it stops (Aborted, core dumped).
+        packages="ffmpeg fonts-inter libgl1 libglx0 libx11-6 libxext6 libxfixes3 libxi6 libxrender1 libxkbcommon0 libsm6 libice6 mesa-vulkan-drivers libegl1 libegl-mesa0"
+        echo "packages=$packages" >> "$GITHUB_OUTPUT"
+        # The packages fetched are kept for as long as the runner's image is the same.
+        echo "key=film-debs-$ImageOS-$ImageVersion-$(echo "$packages" | sha1sum | cut -c1-12)" >> "$GITHUB_OUTPUT"
+
+    - name: The system's packages, from the cache
+      id: debs
+      uses: actions/cache/restore@v6
+      with:
+        path: ~/.film-debs/*.deb
+        key: ${{ steps.apt.outputs.key }}
+
+    - name: The system's packages
+      shell: bash
+      env:
+        PACKAGES: ${{ steps.apt.outputs.packages }}
+      run: |
+        # Ubuntu's mirror is sometimes slow (14 minutes for these): what is in the cache
+        # is not fetched again.
+        mkdir -p ~/.film-debs/partial
+        sudo apt-get update -q
+        sudo apt-get install -y -q --no-install-recommends -o Dir::Cache::Archives="$HOME/.film-debs" $PACKAGES
+
+    - name: The system's packages, kept for the jobs after this one
+      if: steps.debs.outputs.cache-hit != 'true'
+      uses: actions/cache/save@v6
+      with:
+        path: ~/.film-debs/*.deb
+        key: ${{ steps.apt.outputs.key }}
+
+    - name: Python 3.13
+      uses: actions/setup-python@v7
+      with:
+        python-version: "3.13"
+        cache: pip
+        cache-dependency-path: film/requirements.txt
+
+    - name: Python packages
+      shell: bash
+      run: python -m pip install --quiet --requirement film/requirements.txt
+
+    - name: Sculta
+      shell: bash
+      run: |
+        npm install -g sculta-3d@0.4.6
+        echo "SCULTA=$(command -v sculta)" >> "$GITHUB_ENV"
+        echo "SCULTA_VERSION=0.4.6" >> "$GITHUB_ENV"
+        sculta --version
+
+    - name: Sculta and Blender, where the kit looks for them
+      shell: bash
+      run: |
+        sculta --version
+        python -c "import bpy; print('Blender', bpy.app.version_string)"

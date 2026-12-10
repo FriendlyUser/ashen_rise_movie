@@ -1,0 +1,25 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "mcp": {
+    "sculta": {
+      "type": "local",
+      "command": ["cmd", "/c", "sculta-mcp"],
+      "timeout": 30000,
+      "enabled": true
+    }
+  },
+  "model": "opencode/muse-ember-1.1-free",
+  "default_agent": "producer",
+  "permissions": {
+    "action": "read",
+    "resource": "*",
+    "effect": "allow"
+  },
+  "agent": {
+    "producer": { "model": "opencode/muse-ember-1.1-free", "mode": "primary" },
+    "asset-builder": { "model": "opencode/muse-ember-1.1-free", "mode": "subagent" },
+    "act-animator": { "model": "opencode/muse-ember-1.1-free", "mode": "subagent" },
+    "transition-lead": { "model": "opencode/muse-ember-1.1-free", "mode": "subagent" },
+    "qc-muse-fallback": { "model": "opencode/muse-ember-1.1-free", "mode": "subagent" }
+  }
+}
