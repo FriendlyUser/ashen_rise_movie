@@ -7,11 +7,11 @@ and the title bells close the count in S17.
 """
 import numpy as np
 
-from kit.sound import RATE, Mix, bell, chorus, hiss, note, pad, room, slide, thud
+from kit.sound import RATE, Mix, bell, chorus, hiss, note, pad, room, slide, thud, tone
 
 from . import sounds
 
-MASTER = dict(fade_out=0.5)
+MASTER = dict(fade_out=0.5, drive=1.2)
 
 
 def score(film):
@@ -20,9 +20,9 @@ def score(film):
 
     # --- bed: low pad, thinning to wind alone in Act II, returning warm at the sunrise
     bed = pad([note("A2"), note("E3"), note("C#4")], film.seconds, attack=2.0, release=3.0)
-    mix.lay(bed, gain=0.16, name="bed pad")
+    mix.lay(bed, gain=0.30, name="bed pad")
     warm = pad([note("D3"), note("A3"), note("F#4")], 30.0, attack=3.0, release=3.0)
-    mix.lay(warm, at=at("first_sunrise", "sun_edge"), gain=0.20, name="sunrise warmth")
+    mix.lay(warm, at=at("first_sunrise", "sun_edge"), gain=0.32, name="sunrise warmth")
 
     # --- Grandma's low bell + the counted tolls
     lowbell = bell(note("C3"), 5.0, bright=0.35)
@@ -54,13 +54,13 @@ def score(film):
         mix.lay(thud(0.14, 95), at=at("market_run", 0.18 + 0.32 * k), gain=0.30, pan=-0.5 + 0.05 * k, name="run step")
     mix.lay(thud(0.3, 70, drop=0.6), at=at("market_run", "crate_hit"), gain=0.55, name="crate hit")
     mix.lay(sounds.paper(0.25), at=at("market_run", "letter_catch"), gain=0.4, name="letter caught")
-    mix.lay(slide(600.0, 180.0, 0.5), at=at("market_run", "vault_arrive"), gain=0.3, name="skid stop")
+    mix.lay(tone(slide(600.0, 180.0, 0.5), 0.5), at=at("market_run", "vault_arrive"), gain=0.35, name="skid stop")
 
     # --- weather beds per act
-    mix.lay(sounds.gust(35.0, seed=1), at=0.0, gain=0.10, name="Act I ash air")
-    mix.lay(sounds.gust(47.5, seed=2, lo=250, hi=2000), at=at("furnace_choice", 0.0), gain=0.13, name="Act III gale breath")
-    mix.lay(sounds.rumble(6.25, seed=3), at=at("tide_wall", "tide_surge"), gain=0.5, name="Tide rumble far")
-    mix.lay(sounds.rumble(7.5, seed=4), at=at("tide_hits_town", 0.0), gain=0.65, name="Tide burial rumble")
+    mix.lay(sounds.gust(35.0, seed=1), at=0.0, gain=0.20, name="Act I ash air")
+    mix.lay(sounds.gust(47.5, seed=2, lo=250, hi=2000), at=at("furnace_choice", 0.0), gain=0.24, name="Act III gale breath")
+    mix.lay(sounds.rumble(6.25, seed=3), at=at("tide_wall", "tide_surge"), gain=0.65, name="Tide rumble far")
+    mix.lay(sounds.rumble(7.5, seed=4), at=at("tide_hits_town", 0.0), gain=0.85, name="Tide burial rumble")
 
     # --- S04 vault: wheel, bell-phone muffle, sigh, paper
     mix.lay(sounds.creak(1.4), at=at("vault_refusal", "wheel_turns"), gain=0.4, name="vault wheel")
@@ -97,7 +97,7 @@ def score(film):
     # --- S10 key: ticks decaying, the turn groan, spring give (a small descending slide)
     mix.lay(sounds.tick_key(1.6, seed=11), at=at("crow_key", 0.2), gain=0.4, name="Tuk key spinning down")
     mix.lay(sounds.creak(1.6), at=at("crow_key", "key_turns"), gain=0.5, name="hub groan")
-    mix.lay(slide(880.0, 240.0, 0.9, bend=1.3), at=at("crow_key", "spring_gives"), gain=0.4, name="spring gives")
+    mix.lay(tone(slide(880.0, 240.0, 0.9, bend=1.3), 0.9), at=at("crow_key", "spring_gives"), gain=0.4, name="spring gives")
 
     # --- S11 crank: two creaking heaves, cable shiver, beacon ping
     mix.lay(sounds.creak(2.0), at=at("gate_crank", "heave_one"), gain=0.55, name="heave one")

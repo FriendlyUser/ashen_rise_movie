@@ -20,9 +20,11 @@ itself and `film/ashen/REVIEW.md` for what Muse found in the pictures.
   - `python film/make.py ashen check` — "nothing wrong" (all shots, sets via Sculta, sound length).
   - `python film/test_kit.py` — 38 passed, 1 skipped (Inter absent locally), 1 failed then
     fixed (missing `film/.gdignore`, since created; see REVIEW.md Round 0).
-- Every shot's draft stills rendered and Muse-reviewed (3 rounds; see REVIEW.md). The
-  rough cut (1 frame in 3, 640x360) is the local deliverable while the final pass runs on
-  GitHub or a long local render (see "Making the film").
+- Every shot's draft stills rendered and Muse-reviewed (3 rounds; see REVIEW.md).
+- The rough cut rendered and joined: film/.build/ashen/ashen_rough.mp4 — 150.00 s,
+  640x360, H.264 yuv420p, AAC 48 kHz, 10.1 MB, -14.0 LUFS integrated (measured with
+  ffmpeg ebur128). Sheets for the action shots reviewed (REVIEW.md, final pass). The
+  rough is the watchable movie; the final-quality pass is next (below).
 
 **Not done**
 

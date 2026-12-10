@@ -131,7 +131,7 @@ def tick(stage, t):
     for obj, lat, lturn, size in kept["scarf"]:
         stream = fx.smooth(f, 24, 30) * (1.0 - fx.smooth(f, 205, 14))
         stage.hold(obj, "chest", at=(lat[0], lat[1] - 0.02 - 0.10 * stream, lat[2] + 0.16 + 0.10 * stream),
-                   turn=(10.0 - 26.0 * stream + lturn[0], 0.0, lturn[2]), size=1.0)
+                   turn=(10.0 - 118.0 * stream + lturn[0], 0.0, lturn[2]), size=1.0)
     # ash spray rooster tail while moving
     if 1.0 < t < 8.9:
         throw = fx.burst(220, 31, (at[0] - fwd[0] * 0.9, at[1] - fwd[1] * 0.9, at[2] + 0.15),

@@ -16,8 +16,9 @@ order; a fault stays listed until its fix has been seen in a later render.
      crown must share a 28 mm frame from back-and-down — both pass now.)
   4. `sounds.snap()` mixed 0.16 s and 0.10 s clips (broadcast error). (Equal lengths.)
 - `make.py ashen check` (second pass): **nothing wrong** — sound 150.00 s, 110 layers.
-- `film/test_kit.py`: 38 passed, 1 skipped (Inter typeface absent on this PC — expected),
-  1 failed (`film/.gdignore` missing in the copy — created; re-run pending in HANDOFF).
+- `film/test_kit.py`: first run 38 passed / 1 skipped (Inter absent locally) / 1 failed
+  (`film/.gdignore` missing in the copy — created). Re-run after the fix: **39 passed,
+  1 skipped, 0 failed**.
 
 ## Round 1 — first stills (all 17 shots, draft look)
 
@@ -133,8 +134,38 @@ Seen and judged frame by frame. Shot-by-shot verdicts and the headline faults:
    construction read).
 6. Titles render in Segoe UI Light locally (Inter absent on this PC); the GitHub final
    uses Inter (fonts-inter), as PAO did.
+7. S12's buried end-state: the crest balls' shadowed tops read as a row of dark ovals
+   along the bank's crest for a few frames. At rough speed with ash motes it reads as
+   toppling lumps; flagged here rather than rebuilt (the bank shape is shared with S03).
 
-## Rough-cut review
+## Rough-cut review (final pass)
 
-(Added after the rough render completes: sheet inspection, ffprobe figures, and any
-motion faults (foot/pose pops, wheel sync, camera jumps) found only in movement.)
+The rough cut (1 frame in 3 at 640x360, kit shortlook) rendered locally in 24m28s on this
+PC (1,200 frames), sound rendered separately (150.00 s). Final joined file:
+film/.build/ashen/ashen_rough.mp4 — 150.00 s, 640x360, H.264 High yuv420p BT.709,
+AAC stereo 48 kHz, 10.1 MB, integrated loudness -14.0 LUFS (ebur128, kit target).
+
+Motion faults found only in movement, by sheet (sled_slope, gate_crank, bridge_crawl):
+
+- Sound (fixed before final join). First rough measured -24.1 LUFS with whole
+  sections near-silent (60-75 s, 120-150 s). Root cause: sounds.scrape and
+  sounds.creak (and two direct uses in score.py) used kit slide() — a frequency
+  row, not audio — at face value (RMS ~200). The mastering peak-normalizer then crushed
+  everything else. Fixed by wrapping every slide in tone(); bed/gust gains raised;
+  re-measured -14.6 LUFS (wav) / -14.0 LUFS (joined mp4). A salutary check: always
+  RMS-test new synth voices before laying them.
+- S05 sled: the descent reads end to end (launch spray, terrace-to-terrace tracking,
+  bridge-foot brake). At each riser the sled pitches down a beat — intended terrain.
+  The scarf tail's streaming direction in profile is imperfect (reads as a red streamer
+  either way; accepted, see Known faults).
+- S11 crank: heaves read clearly; wheel spokes rotate in sync with the pushes;
+  hub ring flashes at the quarter-turn. Late in the shot Panda arcs behind the wheel/
+  brace and is partly occluded for the last ~1.5 s (crow and lit ring carry the beat).
+- S12 (re-rendered after its fix once the stamp was cleared by hand): burial now
+  lands as written (town under the bank, tower cone island, windows dark in order).
+- No foot-slide pops, camera jumps or pose discontinuities were seen on the sheets at
+  rough cadence; make.py check's per-frame jump guard (0.6 m/frame) passed all shots.
+
+The rough stands as the watchable full movie at sketch quality. The final-quality render
+(every frame, 1280x720 scaled to 1920x1080) is one command away (make.py ashen all) or
+one workflow run (Actions: Make the movie -> real) — see HANDOFF.md.
